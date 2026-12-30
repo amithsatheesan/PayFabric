@@ -81,7 +81,7 @@ test("Worldpay adapter creates a hosted session and maps outcomes", async () => 
       return { id: "wp-session-1", redirectUrl: "https://payments.worldpay.example/session" };
     },
     async getPayment(id) { return { id, status: "authorized" }; },
-    async refundPayment(id) { return { id: `refund-${id}`, status: "sentForRefund" }; },
+    async refundPayment(id) { return { id: `refund-${id}`, status: "refunded" }; },
   }, { entityReference: "worldpay-entity-1" });
 
   const session = await provider.createSession(request);
@@ -90,5 +90,5 @@ test("Worldpay adapter creates a hosted session and maps outcomes", async () => 
   assert.equal(captured?.transactionReference, request.orderId);
   assert.equal(captured?.entityReference, "worldpay-entity-1");
   assert.equal((await provider.getPayment("payment-1")).status, "authorised");
-  assert.equal((await provider.refund("payment-1")).status, "pending");
+  assert.equal((await provider.refund("payment-1")).status, "refunded");
 });

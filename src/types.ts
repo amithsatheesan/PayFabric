@@ -28,6 +28,7 @@ export type PaymentSession = Readonly<{
 export type PaymentStatus =
   | "requires_action"
   | "authorised"
+  | "refunded"
   | "refused"
   | "pending"
   | "cancelled"
