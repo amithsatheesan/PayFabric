@@ -295,7 +295,7 @@ const mapPaymentusStatus = (status: string): PaymentResult["status"] => ({
 const mapWorldpayStatus = (status: string): PaymentResult["status"] => ({
   authorized: "authorised", authorised: "authorised", settled: "authorised",
   sentforsettlement: "pending", sentforrefund: "pending", sentforcancellation: "pending",
-  refunded: "authorised", refused: "refused", fraudhighrisk: "refused",
+  refunded: "refunded", refused: "refused", fraudhighrisk: "refused",
   "3dsdevicedatarequired": "requires_action", "3dschallenged": "requires_action",
   "3dsauthenticationfailed": "refused", "3dsunavailable": "refused",
   cancelled: "cancelled", canceled: "cancelled", error: "error", failed: "error",
